@@ -12,11 +12,11 @@ Server-side AMX Mod X plugin for Counter-Strike 1.6 / GoldSrc. This release pres
 
 ## Install (clean server or upgrade)
 
-1. Back up your existing smoke plugin, config and sprites. Disable **any older responsive smoke plugin**, and other plugins that replace smoke. Do not load two copies.
+1. Back up your existing smoke plugin, config and sprites. Disable **any older smoke-replacement plugin**, and other plugins that replace smoke. Do not load two copies.
 2. Copy the contents of `cstrike/` into your server's `cstrike/` directory, preserving the folders. Do not replace your other plugins/configs.
-3. The included `cstrike/addons/amxmodx/plugins/responsive_smoke.amxx` is the AMXX **1.10** build. For AMXX 1.9 or 1.8.2, copy the corresponding `compiled/<version>/responsive_smoke.amxx` over that file. Only one binary is enabled. Source is `addons/amxmodx/scripting/responsive_smoke.sma`.
-4. `configs/plugins-responsive_smoke.ini` is the single plugin-list entry. If your install does not load supplemental `plugins-*.ini` files, add `responsive_smoke.amxx` once to your existing `plugins.ini`, and remove the supplemental list to avoid duplication. Module names are in `MODULES_REQUIRED.txt`.
-5. Add `exec addons/amxmodx/configs/responsive_smoke.cfg` to your existing `addons/amxmodx/configs/amxx.cfg`. The compiled defaults match this supplied config. For listen servers with custom profiles, use the corresponding profile's startup config. Do not reuse retired prototype CVar names; see migration below.
+3. The included `cstrike/addons/amxmodx/plugins/cs2_smoke_amxx.amxx` is the AMXX **1.10** build. For AMXX 1.9 or 1.8.2, copy the corresponding `compiled/<version>/cs2_smoke_amxx.amxx` over that file. Only one binary is enabled. Source is `addons/amxmodx/scripting/cs2_smoke_amxx.sma`.
+4. `configs/plugins-cs2_smoke_amxx.ini` is the single plugin-list entry. If your install does not load supplemental `plugins-*.ini` files, add `cs2_smoke_amxx.amxx` once to your existing `plugins.ini`, and remove the supplemental list to avoid duplication. Module names are in `MODULES_REQUIRED.txt`.
+5. Add `exec addons/amxmodx/configs/cs2_smoke_amxx.cfg` to your existing `addons/amxmodx/configs/amxx.cfg`. The compiled defaults match this supplied config. For listen servers with custom profiles, use the corresponding profile's startup config. Do not reuse retired prototype CVar names; see migration below.
 6. Start a new map/server process. Players testing upgrades should fully close/reopen CS 1.6 to clear accumulated old sprite textures. In server console, run `amxx plugins` and `amxx modules`, confirm the plugin is running and required modules loaded. `amx_smoke_stats` displays counters and budgets.
 7. Test privately before using on a public server: first purchase/rebuy, HE center/edge, single shot/burst from inside/edge/outside, two overlapping smokes, texture-heavy map rotation, and high-player load.
 
